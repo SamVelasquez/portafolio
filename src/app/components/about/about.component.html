@@ -1,0 +1,94 @@
+<section id="sobre-mi" class="portfolio-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Perfil</span>
+        <h2 class="section-title">Sobre <span class="gradient-text">Mí</span></h2>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="spotlight-card about-main" data-tilt>
+        <p class="about-lead">
+          Soy <strong>Analista Programador</strong> apasionado por crear soluciones tecnológicas que
+          realmente faciliten el trabajo diario. Mi trayectoria combina el
+          <strong>desarrollo web Full Stack</strong> con el
+          <strong>Soporte TI y la automatización de procesos</strong>.
+        </p>
+
+        <p class="about-text">
+          Disfruto tanto diagnosticar problemas complejos de infraestructura como diseñar sistemas e
+          integraciones con herramientas Open Source (como <strong>Docker, Bitwarden, n8n y WordPress</strong>),
+          conectando plataformas empresariales como <strong>Buk</strong> y <strong>Active Directory</strong>.
+        </p>
+
+        @if (showMore()) {
+          <div class="about-extra">
+            <p class="about-text">
+              Además, integro prácticas modernas de <strong>Vibe Coding</strong> y asistentes de IA en mi flujo
+              de trabajo: combino criterio técnico de programación con iteración rápida para prototipar,
+              automatizar y entregar soluciones limpias en mucho menos tiempo.
+            </p>
+            <p class="about-text">
+              Valoro enormemente el trabajo colaborativo, la buena convivencia laboral y el aprendizaje
+              continuo para aportar impacto real a cada equipo del que formo parte.
+            </p>
+          </div>
+        }
+
+        <button type="button" class="expand-btn" (click)="toggleMore()" data-interactive>
+          <span>{{ showMore() ? 'Mostrar menos' : 'Leer más sobre mi enfoque' }}</span>
+          <svg
+            class="chevron"
+            [class.rotated]="showMore()"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="pillars-col">
+        <article class="spotlight-card pillar-card" data-tilt>
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Desarrollo &amp; Integraciones</h3>
+            <p>Web Full Stack, SQL, APIs e integración entre herramientas internas y soluciones Open Source.</p>
+          </div>
+        </article>
+
+        <article class="spotlight-card pillar-card" data-tilt>
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Soporte TI &amp; Operaciones</h3>
+            <p>Troubleshooting estructurado, Active Directory, inventario TI, seguridad y soporte directo a usuarios.</p>
+          </div>
+        </article>
+
+        <article class="spotlight-card pillar-card" data-tilt>
+          <div class="pillar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Automatización &amp; Vibe Coding</h3>
+            <p>Workflows en n8n y desarrollo asistido por IA para pasar rápido de la idea a producción.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

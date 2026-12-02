@@ -1,0 +1,73 @@
+<section id="contacto" class="portfolio-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Hablemos</span>
+        <h2 class="section-title">Contácta<span class="gradient-text">me</span></h2>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="spotlight-card contact-info" data-tilt>
+        <div class="info-copy">
+          <h3>¿Tienes un proyecto o vacante?</h3>
+          <p>
+            Escríbeme directamente o copia mi correo en un clic. Estoy abierto a oportunidades en
+            desarrollo web, soporte TI, automatización con n8n y proyectos con Docker.
+          </p>
+        </div>
+
+        <div class="info-actions">
+          <div class="email-box">
+            <span class="email-address mono">{{ email }}</span>
+            <button
+              type="button"
+              class="copy-btn"
+              [class.copied]="isCopied()"
+              (click)="copyEmail()"
+              data-interactive
+            >
+              {{ isCopied() ? '¡Copiado!' : 'Copiar' }}
+            </button>
+          </div>
+
+          <div class="links-row">
+            <a href="https://www.linkedin.com/in/samuel-velasquez-217129113/" target="_blank" rel="noreferrer" class="btn btn-secondary link-btn" data-interactive>
+              LinkedIn ↗
+            </a>
+            <a href="https://github.com/SamVelasquez" target="_blank" rel="noreferrer" class="btn btn-secondary link-btn" data-interactive>
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <form
+        action="https://formspree.io/f/xnqkelkz"
+        method="POST"
+        class="spotlight-card contact-form"
+      >
+        <div class="form-row">
+          <input type="text" name="firstName" placeholder="Nombre completo" required class="form-input" />
+          <input type="email" name="email" placeholder="Correo electrónico" required class="form-input" />
+        </div>
+
+        <div class="form-row">
+          <input type="tel" name="phone" placeholder="Teléfono (opcional)" class="form-input" />
+          <input type="text" name="subject" placeholder="Asunto" required class="form-input" />
+        </div>
+
+        <textarea name="message" rows="5" placeholder="Cuéntame en qué puedo ayudarte..." required class="form-input form-textarea"></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-interactive data-magnetic>
+            <span>Enviar mensaje</span>
+            <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

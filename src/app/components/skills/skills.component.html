@@ -1,0 +1,126 @@
+<section id="habilidades" class="portfolio-section reveal">
+  <div class="container">
+    <div class="section-header with-controls">
+      <div>
+        <span class="section-eyebrow">Stack &amp; Competencias</span>
+        <h2 class="section-title">Habilidades <span class="gradient-text">Técnicas y Blandas</span></h2>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filtrar habilidades">
+        <button type="button" class="filter-tab" [class.active]="filter() === 'all'" (click)="setFilter('all')" data-interactive>Todas</button>
+        <button type="button" class="filter-tab" [class.active]="filter() === 'code'" (click)="setFilter('code')" data-interactive>Programación</button>
+        <button type="button" class="filter-tab" [class.active]="filter() === 'support'" (click)="setFilter('support')" data-interactive>Soporte TI</button>
+        <button type="button" class="filter-tab" [class.active]="filter() === 'soft'" (click)="setFilter('soft')" data-interactive>Blandas &amp; Vibe Coding</button>
+      </div>
+    </div>
+
+    @if (filter() !== 'soft') {
+      <div class="tech-grid" [class.single]="filter() === 'code' || filter() === 'support'">
+        @if (filter() === 'all' || filter() === 'code') {
+          <div class="spotlight-card skill-panel">
+            <div class="panel-head">
+              <h3><span class="dot dot-primary"></span> Habilidades de Código</h3>
+              <span class="panel-badge">Dev &amp; Web</span>
+            </div>
+
+            <div class="bars-grid">
+              @for (skill of programmingSkills; track skill.name) {
+                <div class="skill-row">
+                  <div class="skill-meta">
+                    <span>{{ skill.name }}</span>
+                    <span class="skill-pct mono">{{ skill.percentage }}%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill" [style.width.%]="skill.percentage"></div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (filter() === 'all' || filter() === 'support') {
+          <div class="spotlight-card skill-panel">
+            <div class="panel-head">
+              <h3><span class="dot dot-accent"></span> Soporte TI &amp; Automatización</h3>
+              <span class="panel-badge">Infra &amp; Ops</span>
+            </div>
+
+            <div class="bars-stack">
+              @for (skill of supportSkills; track skill.name) {
+                <div class="skill-row">
+                  <div class="skill-meta">
+                    <span>{{ skill.name }}</span>
+                    <span class="skill-pct mono">{{ skill.percentage }}%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill" [style.width.%]="skill.percentage"></div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    @if (filter() === 'all' || filter() === 'soft') {
+      <div class="soft-block">
+        <div class="soft-head">
+          <h3><span class="dot dot-vibe"></span> Habilidades Blandas &amp; Vibe Coding</h3>
+          <span class="tag">Criterio humano + velocidad con IA</span>
+        </div>
+
+        <div class="soft-grid">
+          @for (item of softSkills; track item.title) {
+            <article class="spotlight-card soft-card" data-tilt>
+              <div class="soft-card-top">
+                <div class="soft-icon">
+                  @switch (item.icon) {
+                    @case ('sparkles') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+                      </svg>
+                    }
+                    @case ('bolt') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+                      </svg>
+                    }
+                    @case ('search') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                      </svg>
+                    }
+                    @case ('chat') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                      </svg>
+                    }
+                    @case ('team') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                      </svg>
+                    }
+                    @case ('book') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                      </svg>
+                    }
+                  }
+                </div>
+
+                <span class="tag" [class.tag-vibe]="item.tag === 'Vibe Coding'">
+                  {{ item.tag }}
+                </span>
+              </div>
+
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.description }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>

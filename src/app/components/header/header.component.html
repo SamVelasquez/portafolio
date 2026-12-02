@@ -1,0 +1,67 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#inicio" class="brand" data-interactive>
+      <span class="brand-badge">SV</span>
+      <span class="brand-name">Samuel<span class="brand-dot">.</span></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navegación principal">
+      @for (item of navItems; track item.id) {
+        <a
+          [href]="'#' + item.id"
+          class="nav-link"
+          [class.active]="activeSection === item.id"
+          data-interactive
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="control-pill"
+        (click)="motion.cycleMotionMode()"
+        title="Cambiar intensidad de la animación del cursor"
+        data-interactive
+      >
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+        </svg>
+        <span>{{ motion.motionLabel() }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-pill"
+        (click)="motion.toggleTheme()"
+        [attr.aria-label]="motion.theme() === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+        [title]="motion.theme() === 'dark' ? 'Modo claro' : 'Modo oscuro'"
+        data-interactive
+      >
+        @if (motion.theme() === 'dark') {
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        } @else {
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        }
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav-mobile" aria-label="Navegación móvil">
+    @for (item of navItems; track item.id) {
+      <a
+        [href]="'#' + item.id"
+        class="nav-link"
+        [class.active]="activeSection === item.id"
+      >
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+</header>

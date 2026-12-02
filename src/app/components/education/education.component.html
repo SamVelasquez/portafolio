@@ -1,0 +1,99 @@
+<section id="trayectoria" class="portfolio-section reveal">
+  <div class="container">
+    <div class="section-header with-controls">
+      <div>
+        <span class="section-eyebrow">Recorrido</span>
+        <h2 class="section-title">Experiencia y <span class="gradient-text">Formación</span></h2>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filtrar trayectoria">
+        <button type="button" class="filter-tab" [class.active]="filter() === 'all'" (click)="setFilter('all')" data-interactive>Todo</button>
+        <button type="button" class="filter-tab" [class.active]="filter() === 'work'" (click)="setFilter('work')" data-interactive>Historial Laboral</button>
+        <button type="button" class="filter-tab" [class.active]="filter() === 'edu'" (click)="setFilter('edu')" data-interactive>Antecedentes Académicos</button>
+      </div>
+    </div>
+
+    <div class="timeline-grid" [class.single]="filter() !== 'all'">
+      @if (filter() === 'all' || filter() === 'work') {
+        <div class="timeline-col">
+          <div class="col-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+            </svg>
+            <span>Historial Laboral</span>
+          </div>
+
+          <div class="timeline-track">
+            @for (job of workHistory; track job.role + job.period) {
+              <div class="timeline-item">
+                <span class="timeline-node" [class.primary]="job.current"></span>
+                <article class="spotlight-card timeline-card" data-tilt>
+                  <div class="card-top">
+                    <span class="tag" [class.tag-accent]="job.current">{{ job.period }}</span>
+                    @if (job.current) {
+                      <span class="current-pill">● Rol actual</span>
+                    }
+                  </div>
+                  <h3 class="entry-role">{{ job.role }}</h3>
+                  <p class="entry-org">{{ job.organization }}</p>
+                  <p class="entry-summary">{{ job.summary }}</p>
+
+                  @if (job.highlights?.length) {
+                    <ul class="entry-list">
+                      @for (item of job.highlights; track item) {
+                        <li>{{ item }}</li>
+                      }
+                    </ul>
+                  }
+
+                  @if (job.tags?.length) {
+                    <div class="entry-tags">
+                      @for (tag of job.tags; track tag) {
+                        <span class="tag">{{ tag }}</span>
+                      }
+                    </div>
+                  }
+                </article>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      @if (filter() === 'all' || filter() === 'edu') {
+        <div class="timeline-col">
+          <div class="col-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+            <span>Antecedentes Académicos</span>
+          </div>
+
+          <div class="timeline-track">
+            @for (edu of educationHistory; track edu.role + edu.period) {
+              <div class="timeline-item">
+                <span class="timeline-node" [class.primary]="edu.current" [class.accent]="edu.dashed"></span>
+                <article class="spotlight-card timeline-card" [class.dashed]="edu.dashed" data-tilt>
+                  <div class="card-top">
+                    <span class="tag" [class.tag-accent]="edu.current">{{ edu.period }}</span>
+                  </div>
+                  <h3 class="entry-role">{{ edu.role }}</h3>
+                  <p class="entry-org">{{ edu.organization }}</p>
+                  <p class="entry-summary">{{ edu.summary }}</p>
+
+                  @if (edu.tags?.length) {
+                    <div class="entry-tags">
+                      @for (tag of edu.tags; track tag) {
+                        <span class="tag">{{ tag }}</span>
+                      }
+                    </div>
+                  }
+                </article>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
