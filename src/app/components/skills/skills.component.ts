@@ -42,6 +42,8 @@ export class SkillsComponent {
   readonly supportSkills: TechSkill[] = [
     { name: 'TROUBLESHOOTING', percentage: 85 },
     { name: 'SOPORTE HW / SW', percentage: 80 },
+    { name: 'PROXMOX VE & VIRTUALIZACIÓN', percentage: 75 },
+    { name: 'CLÚSTERES & BACKUPS (QNAP)', percentage: 75 },
     { name: 'SISTEMAS OPERATIVOS', percentage: 75 },
     { name: 'ACTIVE DIRECTORY', percentage: 75 },
     { name: 'BITWARDEN & SEGURIDAD', percentage: 75 },

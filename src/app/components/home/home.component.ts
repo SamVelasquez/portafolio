@@ -9,13 +9,13 @@ import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 export class HomeComponent implements OnInit, OnDestroy {
   private readonly roles = [
     'Desarrollador Full Stack',
-    'Especialista en Soporte TI',
+    'Infraestructura TI & Proxmox VE',
     'Automatización con n8n & Docker',
     'Vibe Coding & Flujos con IA'
   ];
 
   readonly displayedRole = signal(this.roles[0]);
-  readonly focusTags = ['Docker', 'n8n', 'Active Directory', 'Angular', 'Bitwarden', 'WordPress'];
+  readonly focusTags = ['Proxmox VE', 'Docker', 'QNAP', 'n8n', 'Active Directory', 'Angular', 'Bitwarden', 'WordPress'];
 
   private roleIdx = 0;
   private charIdx = this.roles[0].length;

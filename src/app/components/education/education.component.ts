@@ -29,13 +29,14 @@ export class EducationComponent {
       summary:
         'Soporte técnico e implementación de mejoras Open Source para optimizar las operaciones del área de TI.',
       highlights: [
+        'Armado y configuración de servidores en entorno Open Source con Proxmox VE, formando un clúster con servidor adicional para respaldos de máquinas virtuales del entorno productivo hacia NAS QNAP.',
         'Implementación y configuración de gestor de contraseñas (Bitwarden).',
         'Integración de sistema de inventario TI conectado con portal de empleados (Buk) y Active Directory.',
         'Mejoramiento de la intranet corporativa mediante WordPress.',
         'Creación de workflows con n8n para agilizar actividades repetitivas.',
         'Soporte técnico y acompañamiento a usuarios de la empresa.'
       ],
-      tags: ['Bitwarden', 'Active Directory', 'Buk', 'n8n', 'Docker', 'WordPress']
+      tags: ['Proxmox VE', 'Clúster / QNAP', 'Bitwarden', 'Active Directory', 'Buk', 'n8n', 'Docker', 'WordPress']
     },
     {
       period: '2022 — 2023',
